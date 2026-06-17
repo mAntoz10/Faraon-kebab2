@@ -1,0 +1,77 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+/* GŁÓWNY PASKA NAWIGACJI */
+.main-header {
+    display: flex;
+    justify-content: space-between; /* Logo na lewo, przycisk na prawo */
+    align-items: center;            /* Wyrównanie w pionie */
+    padding-left: 30px;             /* Symetryczny odstęp logo */
+    padding-right: 50px;            /* Symetryczny odstęp przycisku */
+    background-color: #000000;
+}
+
+/* LOGO */
+.logo {
+    height: 100px;
+    width: auto;
+}
+
+/* NAWIGACJA I MENU */
+.main-nav {
+    font-size: 20px;
+    padding-left: auto;
+    margin-right: 45px;
+}
+
+.menu {
+    display: flex;                  /* Układa linki w jednej linii */
+    list-style-type: none;          /* Usuwa kropki */
+    margin: 0;
+    padding: 0;
+    gap: 50px;                      /* ZWIĘKSZONE ODSTĘPY MIĘDZY LINKAMI (zmień na ile chcesz) */
+    font-family: 'faraon-font';
+}
+
+.menu a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: #c6a967;
+    transform: scale(2);
+}
+
+/* PRZYCISK ZAMÓWIENIA */
+header button {
+    background-color: #c6a967;
+    border: 0;
+    border-radius: 20px;
+    padding: 12px 28px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+header button a {
+    text-decoration: none;
+    color: #000000;                 /* Kolor tekstu na przycisku (czarny) */
+    font-weight: bold;
+    display: inline-block;
+}
+
+header button:hover {
+    transform: scale(1.1);
+}
+
+/* Czcionka */
+@font-face {
+    font-family: 'faraon-font';
+    src: url(Amarante-Regular.ttf);
+}
