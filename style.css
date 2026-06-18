@@ -6,10 +6,14 @@ body {
 /* GŁÓWNY PASKA NAWIGACJI */
 .main-header {
     display: flex;
-    justify-content: space-between; /* Logo na lewo, przycisk na prawo */
-    align-items: center;            /* Wyrównanie w pionie */
-    padding-left: 30px;             /* Symetryczny odstęp logo */
-    padding-right: 50px;            /* Symetryczny odstęp przycisku */
+    justify-content: space-between;
+    /* Logo na lewo, przycisk na prawo */
+    align-items: center;
+    /* Wyrównanie w pionie */
+    padding-left: 30px;
+    /* Symetryczny odstęp logo */
+    padding-right: 50px;
+    /* Symetryczny odstęp przycisku */
     background-color: #000000;
 }
 
@@ -27,11 +31,14 @@ body {
 }
 
 .menu {
-    display: flex;                  /* Układa linki w jednej linii */
-    list-style-type: none;          /* Usuwa kropki */
+    display: flex;
+    /* Układa linki w jednej linii */
+    list-style-type: none;
+    /* Usuwa kropki */
     margin: 0;
     padding: 0;
-    gap: 50px;                      /* ZWIĘKSZONE ODSTĘPY MIĘDZY LINKAMI (zmień na ile chcesz) */
+    gap: 50px;
+    /* ZWIĘKSZONE ODSTĘPY MIĘDZY LINKAMI (zmień na ile chcesz) */
     font-family: 'faraon-font';
 }
 
@@ -40,12 +47,19 @@ body {
     color: #fff;
     font-weight: bold;
     padding: 5px 10px;
-    transition: color 0.3s;
+    display: inline-block;
+    transition: color 0.3s ease, transform 0.2s ease;
 }
 
 .menu a:hover {
     color: #c6a967;
-    transform: scale(2);
+    transform: scale(1.1);
+}
+
+.menu a.active {
+    color: #c6a967;
+    transform: scale(1.1);
+    cursor: default;
 }
 
 /* PRZYCISK ZAMÓWIENIA */
@@ -61,7 +75,8 @@ header button {
 
 header button a {
     text-decoration: none;
-    color: #000000;                 /* Kolor tekstu na przycisku (czarny) */
+    color: #000000;
+    /* Kolor tekstu na przycisku (czarny) */
     font-weight: bold;
     display: inline-block;
 }
@@ -74,4 +89,153 @@ header button:hover {
 @font-face {
     font-family: 'faraon-font';
     src: url(Amarante-Regular.ttf);
+}
+
+/* TLO WPROWADZENIE */
+/* GŁÓWNY KONTENER SEKCJI */
+.hero-section {
+    position: relative;             /* Kluczowe: baza dla warstw */
+    width: 100%;
+    height: 70vh;                   /* Wysokość sekcji (ustaw tak, by zdjęcie wyglądało dobrze) */
+    overflow: hidden;               /* Ukrywa to, co wystaje poza sekcję */
+    background-color: #0b090a;      /* Czarne tło ratunkowe */
+}
+
+/* FIZYCZNE ZDJĘCIE JAKO TŁO CAŁOŚCI */
+.hero-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;              /* Rozciąga zdjęcie na całą szerokość i wysokość sekcji */
+    z-index: 1;                     /* Warstwa najniższa - pod spodem */
+}
+
+/* WARSTWA Z TEKSTAMI NAKŁADANA NA ZDJĘCIE */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;                     
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;        
+    
+    /* ZMIANA 1: Centrujemy wszystkie bloki (napisy, sekcję ikon i przycisk) względem siebie */
+    align-items: center;        
+    
+    /* ZMIANA 2: Usuwamy sztywne padding-left, a zamiast tego dajemy szerokość 
+       i przesuwamy cały blok w lewą stronę zdjęcia za pomocą margin-right */
+    max-width: 600px;              /* Szerokość kolumny z tekstem i ikonami */
+    margin-left: 150px;            /* Odstęp całego bloku od lewej krawędzi ekranu - dopasuj według uznania */
+    box-sizing: border-box;
+    gap: 35px;                      
+}
+
+/* NAGŁÓWKI */
+.hero-titles {
+    text-transform: uppercase;
+    text-align: center;            /* Centruje słowo "smak" pod "AUTENTYCZNY" */
+}
+
+.title-top {
+    font-size: 85px;
+    color: #ffffff;
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    padding-left: 55px;
+}
+
+.title-bottom {
+    font-size: 95px;
+    color: #c6a967;
+    margin: -15px 0 0 0;
+    font-family: 'Georgia', serif;
+    text-transform: lowercase;
+    font-style: italic;
+    padding-left: 55px;
+}
+
+/* --- TUTAJ SĄ DODANE I POPRAWIONE KLASY DLA IKON, KTÓRYCH BRAKOWAŁO --- */
+
+/* KONTENER DLA TRZECH IKON - UKŁADA JE OBOK SIEBIE */
+.hero-features {
+    display: flex;                  
+    flex-direction: row;            
+    gap: 40px;                      /* Odstępy między ikonami */
+    justify-content: center;        /* Centruje rząd ikon wewnątrz bloku */
+    text-align: center;             
+}
+
+/* POJEDYNCZY ELEMENT (IKONA + NAPIS) */
+.feature-item {
+    display: flex;
+    flex-direction: column;         
+    align-items: center;            /* Centruje ikonę i tekst idealnie w pionie */
+    justify-content: flex-start;    /* Układa elementy od góry */
+    width: 180px;                   /* Lekko zwiększona szerokość, żeby tekst "WYJĄTKOWY SMAK..." ładnie się zmieścił */
+    color: #ffffff;
+}
+
+/* Styl napisów pod ikonami (żeby nie były czarne i niewidoczne) */
+.feature-item h3 {
+    font-size: 20px;
+    font-weight: normal;
+    margin: 0;
+    font-family: 'ikons-font';
+    line-height: 1.4;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8); /* Dodaje cień, ułatwia czytanie na tle dymu */
+}
+
+/* TWOJA KLASA DLA GRAFIKI IKONY */
+.feature-img-icon {
+    width: auto;                    
+    height: 60px;                   
+    object-fit: contain;            
+    display: block;
+    
+    /* ZMIANA TUTAJ: Zwiększamy margines dolny z 12px na np. 25px lub 30px */
+    margin: 0 auto 25px auto;       /* Ostatnia liczba (25px) to odstęp między ikoną a tekstem pod nią */
+}
+
+/* LINK / PRZYCISK WPROWADZAJĄCY */
+.intro-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 2px solid #c6a967; /* Eleganckie złote podkreślenie */
+    
+    /* ZMIANA: Symetryczne dopełnienie z lewej i prawej strony */
+    padding-bottom: 6px;              /* Odstęp tekstu od linii */
+    padding-left: 20px;               /* Linia wystaje o 20px w lewo poza tekst */
+    padding-right: 20px;              /* Linia wystaje o 20px w prawo poza tekst */
+    
+    /* Wymuszenie wyśrodkowania pod ikonami */
+    display: inline-block;
+    margin: 0 auto;                   
+    
+    transition: color 0.3s, border-color 0.3s, transform 0.2s;
+}
+
+.intro-link:hover {
+    color: #c6a967;
+    border-color: #ffffff;            /* Odwrócenie kolorów po najechaniu myszką */
+    transform: scale(1.05);           /* Delikatne powiększenie przy najechaniu */
+}
+
+.yellow {
+    color: #c6a967;
+    padding: 0;
+    margin: 0;
+}
+
+@font-face {
+    font-family: 'ikons-font';
+    src: url(Oswald-Regular.ttf);
 }
